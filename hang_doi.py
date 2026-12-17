@@ -73,10 +73,35 @@ class LinkedQueue:
         """Trả về số phần tử trong hàng, O(1)."""
         # HOAN_THIEN
         return self._size
-        pass
+        
 
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Khách tiêm có mã tiêm chủng value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        # TH1: Hàng rỗng
+        if self.head is None:
+            return False
+
+        # TH2: Khách tiêm ở đầu hàng
+        if self.head.value == value:
+            self.head = self.head.next
+            if self.head is None:  # Hàng chỉ có 1 khách tiêm
+                self.tail = None
+            self._size -= 1
+            return True
+
+        # TH3: Khách tiêm ở giữa hoặc cuối hàng
+        prev = self.head
+        current = self.head.next
+        while current is not None:
+            if current.value == value:
+                prev.next = current.next
+                if current == self.tail:  # Khách tiêm rời ở cuối hàng
+                    self.tail = prev
+                self._size -= 1
+                return True
+            prev = current
+            current = current.next
+
+        # TH4: Không tìm thấy mã tiêm chủng
+        return False
